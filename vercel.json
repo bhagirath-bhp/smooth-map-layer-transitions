@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "rewrites": [
+    { "source": "/wind-globe/", "destination": "https://weather-ruddy-three.vercel.app/" },
+    { "source": "/wind-globe/weather/:date/", "destination": "https://weather-ruddy-three.vercel.app/weather/:date" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }
   ]
