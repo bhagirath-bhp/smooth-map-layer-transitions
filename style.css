@@ -1,0 +1,362 @@
+:root {
+  --col: 72ch;
+  --gutter: 2ch;
+  --label-w: 9ch;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+body {
+  max-width: var(--col);
+  margin: 2rem auto;
+  padding: 0 var(--gutter);
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 2.25rem 0 1rem;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+
+p {
+  margin: 0.75rem 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+small,
+.small {
+  font-size: 0.85rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid;
+  margin: 2rem 0;
+}
+
+.coords {
+  font-size: 0.85rem;
+  margin: 0 0 2.5rem;
+}
+
+.role {
+  margin: 0.25rem 0 0;
+}
+
+.crumb {
+  font-size: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+.workitem {
+  /* text-decoration: underline; */
+  font-weight: 600;
+}
+
+dl.kv {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr;
+  gap: 0.25rem var(--gutter);
+  margin: 1rem 0;
+}
+
+dl.kv dt {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+dl.kv dd {
+  margin: 0;
+}
+
+ul.plain {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+ul.plain li {
+  margin: 0.5rem 0;
+}
+
+ul.plain li::before {
+  content: "· ";
+}
+
+ul.listing {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+ul.listing li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--gutter);
+  margin: 1.5rem 0;
+}
+
+ul.listing li>a {
+  font-weight: 700;
+}
+
+ul.listing li>a::before {
+  content: "→ ";
+}
+
+ul.listing .when {
+  font-size: 0.85rem;
+}
+
+ul.listing .pitch {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  padding-left: 2ch;
+}
+
+.meta {
+  font-size: 0.85rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.meta span+span::before {
+  content: " · ";
+}
+
+pre.diagram,
+pre.code {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.aside {
+  border-left: 1px solid;
+  padding-left: 1ch;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+@media (max-width: 60ch) {
+  :root {
+    --label-w: 7ch;
+  }
+
+  ul.listing li {
+    grid-template-columns: 1fr;
+  }
+
+  ul.listing .when {
+    grid-row: 2;
+  }
+
+  ul.listing .pitch {
+    grid-row: 3;
+    padding-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    margin: 0;
+    padding: 0.5in;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .coords,
+  .crumb,
+  footer {
+    font-size: 0.75rem;
+  }
+
+  hr {
+    border-top: 1px solid;
+  }
+}
+dl.kv.cv-stack {
+  --label-w: 12ch;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption,
+.note {
+  font-size: 0.85rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.card {
+  border: 1px solid;
+  padding: 1rem;
+}
+
+.card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.card p {
+  margin: 0.5rem 0 0;
+}
+
+.card .stat,
+.stats dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
+  gap: 1rem;
+}
+
+.stats div {
+  border-top: 1px solid;
+  padding-top: 0.5rem;
+}
+
+.stats dt {
+  font-size: 0.85rem;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+ul.listing li {
+  align-items: baseline;
+}
+
+ul.plain li:has(> b) {
+  margin: 0.9rem 0;
+}
+
+/* before / after bars: each figure has its own scale, starting at zero */
+.bars dl {
+  display: grid;
+  grid-template-columns: 13ch 1fr;
+  gap: 0.25rem 1ch;
+  margin: 0.5rem 0;
+}
+
+.bars dd {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  margin: 0;
+  padding-right: 14ch;
+}
+
+.bar {
+  flex: 0 0 var(--w);
+  height: 0.8rem;
+  border: 1px solid;
+}
+
+.bar.after {
+  background: currentColor;
+}
+
+.val {
+  white-space: nowrap;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid;
+  padding: 0.25rem 2ch 0.25rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.roles div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2ch;
+}
+
+.roles dd {
+  margin: 0;
+}
+
+@media (max-width: 60ch) {
+  .cards,
+  .card.wide {
+    grid-template-columns: 1fr;
+  }
+}

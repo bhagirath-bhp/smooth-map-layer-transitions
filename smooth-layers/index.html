@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smooth map layers, Bhagirath Patel</title>
+  <meta name="description" content="Heatmap, wind, pressure lines and storms that move continuously between forecast frames three hours apart.">
+  <meta property="og:title" content="Smooth map layers, Bhagirath Patel">
+  <meta property="og:description" content="Heatmap, wind, pressure lines and storms that move continuously between forecast frames three hours apart.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://projects.thephilomath.xyz/smooth-layers/">
+  <link rel="canonical" href="https://projects.thephilomath.xyz/smooth-layers/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <p class="coords"><span id="where">LAT 23.0225° N · LON 72.5714° E</span> <span id="values">loading</span></p>
+    <div class="title">
+      <h1><a href="/" aria-label="all projects">←</a> Smooth map layers</h1>
+      <p>Invented weather, one frame every 3 hours. Everything between is computed here. <button id="about" class="link">how it works</button></p>
+    </div>
+  </header>
+
+  <main id="map" tabindex="0" aria-label="World map with weather layers. Arrow keys pan, plus and minus zoom.">
+    <div class="zoom"><button id="in" aria-label="zoom in">+</button><button id="out" aria-label="zoom out">−</button></div>
+    <span id="fps">0 fps</span>
+    <noscript>This page draws the map with JavaScript.</noscript>
+  </main>
+
+  <section class="time" aria-label="time">
+    <div class="row">
+      <button id="play">play</button><button id="back" aria-label="previous frame">‹</button><button id="next" aria-label="next frame">›</button>
+      <output id="clock">T+000h00</output>
+      <span id="frame">frame 0</span>
+    </div>
+    <input id="time" type="range" min="0" max="71" step="0.01" value="0" aria-label="time, in frames">
+  </section>
+
+  <section class="controls" aria-label="settings">
+    <div class="main"><span>between frames</span><button data-set="between" value="blend">blend</button><button data-set="between" value="hold">hold</button></div>
+    <div><span>layers</span><button data-layer="heatmap" aria-pressed="true">PM2.5</button><button data-layer="particles" aria-pressed="true">wind</button><button data-layer="contours" aria-pressed="true">pressure</button><button data-layer="events" aria-pressed="true">events</button></div>
+    <div><span>speed</span><button data-set="speed" value="0.5">½×</button><button data-set="speed" value="1">1×</button><button data-set="speed" value="4">4×</button></div>
+    <div><span>draw on</span><button data-set="renderer" value="webgl">GPU</button><button data-set="renderer" value="canvas">CPU</button></div>
+    <div><span>particles</span><button data-set="count" value="2500">2.5k</button><button data-set="count" value="7000">7k</button><button data-set="count" value="65000">65k</button></div>
+    <div class="key"><span>PM2.5 µg/m³</span><span>0</span><i id="ramp"></i><span>250</span></div>
+  </section>
+
+  <dialog id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">How it works</h2>
+    <p>Forecasts arrive as separate frames. Play them one after another and the map jumps. Here the four layers share one
+      clock, and each draws the moment between two frames in its own way.</p>
+    <dl>
+      <dt>PM2.5</dt>
+      <dd>Values are mixed first and coloured after, so a pixel never shows a colour that is not on the scale.</dd>
+      <dt>Wind</dt>
+      <dd>Particles ride the mixed wind field. They are never reset when a new frame starts.</dd>
+      <dt>Pressure</dt>
+      <dd>The pressure field is mixed and the lines are found again, so they bend instead of cross-fading.</dd>
+      <dt>Events</dt>
+      <dd>Storms are matched by id and moved. Fires that start or end fade.</dd>
+      <dt>Jumps</dt>
+      <dd>Drag the slider from frame 1 to 10 and the map runs through the frames between in up to 0.6 s.</dd>
+      <dt>Late data</dt>
+      <dd>Frames load ahead with a simulated delay of 80 to 450 ms, and sometimes 1.5 s more. If one is late the last one holds, then the new one eases in.</dd>
+    </dl>
+    <p><b>Limits.</b> The weather is a formula, not a forecast. Mixing two frames suits slow fields; a small feature that
+      moves further than its own width between frames will fade across instead of travelling.</p>
+    <p>Keys: space plays, comma and full stop step, b switches blend and hold.</p>
+    <p>I designed and led this; AI coding agents implemented it; I validated the results. Coastlines: Natural Earth.</p>
+    <p><a href="https://bhagirath.thephilomath.xyz/">Bhagirath Patel</a> · <a href="/">all projects</a></p>
+    <button id="close">close</button>
+  </dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
